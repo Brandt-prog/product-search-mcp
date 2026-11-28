@@ -18,11 +18,22 @@ public static class ProductTools
         return result.ToList();
     }
 
-    [McpServerTool, Description("Tager et Id og returnerer det ene produkt")]
+    [McpServerTool, Description("Henter ét produkt ud fra dets id.")]
     public static Product? GetProduct(int id)
     {
         var result = ProductStore.Products
         .FirstOrDefault(p => p.Id == id);
+
+        return result;
+    }
+
+    [McpServerTool, Description("Returnerer navnene på alle produktkategorier, hver kun én gang. Brug den til at se, hvilke kategorier der findes.")]
+    public static List<string> ListCategories()
+    {
+        var result = ProductStore.Products
+        .Select(p => p.Category)
+        .Distinct()
+        .ToList();
 
         return result;
     }
