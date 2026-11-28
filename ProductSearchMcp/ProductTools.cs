@@ -4,16 +4,20 @@ using System.ComponentModel;
 [McpServerToolType]
 public static class ProductTools
 {
-    [McpServerTool, Description("Søger efter produkter, hvor navnet indeholder søgeordet. maxPrice filtrerer på maksimal pris, 0 betyder ingen grænse.")]
-    public static List<Product> SearchProducts(string query, decimal maxPrice = 0)
+    [McpServerTool, Description("Søger efter produkter. query søger i produktnavnet (tom = alle produkter). maxPrice filtrerer på maksimal pris, 0 betyder ingen grænse. category filtrerer på præcis kategorinavn, fx 'Have', tom betyder alle kategorier. Brug list_categories for at se de mulige kategorier.")]
+    public static List<Product> SearchProducts(string query = "", decimal maxPrice = 0, string category = "")
     {
         var result = ProductStore.Products
-        .Where(p => p.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
-         || p.Category.Contains(query, StringComparison.OrdinalIgnoreCase));
+        .Where(p => p.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
 
         if (maxPrice > 0)
         {
             result = result.Where(p => p.Price <= maxPrice);
+        }
+
+        if (category != "")
+        {
+            result = result.Where(p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase));
         }
 
         return result.ToList();
