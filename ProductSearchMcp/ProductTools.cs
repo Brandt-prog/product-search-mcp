@@ -8,7 +8,8 @@ public static class ProductTools
     public static List<Product> SearchProducts(string query, decimal maxPrice = 0)
     {
         var result = ProductStore.Products
-        .Where(p => p.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
+        .Where(p => p.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+         || p.Category.Contains(query, StringComparison.OrdinalIgnoreCase));
 
         if (maxPrice > 0)
         {
