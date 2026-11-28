@@ -17,4 +17,13 @@ public static class ProductTools
 
         return result.ToList();
     }
+
+    [McpServerTool, Description("Tager et Id og returnerer det ene produkt")]
+    public static Product? GetProduct(int id)
+    {
+        var result = ProductStore.Products
+        .FirstOrDefault(p => p.Id == id);
+
+        return result;
+    }
 }
