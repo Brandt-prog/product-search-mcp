@@ -12,4 +12,8 @@
     <PackageReference Include="ModelContextProtocol" Version="2.4.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ProductSearch.Core\ProductSearch.Core.csproj" />
+  </ItemGroup>
+
 </Project>
