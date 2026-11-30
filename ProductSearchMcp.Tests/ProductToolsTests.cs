@@ -31,6 +31,6 @@ public class ProductToolsTests
     {
         var result = ProductTools.ListCategories();
 
-        Assert.Equal(4, result.Count);
+        Assert.Equal(5, result.Count);
     }
 }
